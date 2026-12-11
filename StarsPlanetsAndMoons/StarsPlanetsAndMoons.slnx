@@ -1,0 +1,7 @@
+﻿<Solution>
+  <Project Path="StarsPlanetsAndMoons.Editor.csproj" />
+  <Project Path="StarsPlanetsAndMoons.Runtime.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="StarsPlanetsAndMoons.Tests.EditMode.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+</Solution>
