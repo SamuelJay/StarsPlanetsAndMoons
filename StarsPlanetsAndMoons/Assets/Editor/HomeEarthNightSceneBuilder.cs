@@ -32,6 +32,14 @@ namespace StarsPlanetsAndMoons.Editor {
 
         [MenuItem("Stars, Planets and Moons/Rebuild Home-Earth-Night Scene")]
         public static void Build() {
+            if (!EditorUtility.DisplayDialog(
+                "Rebuild Home-Earth-Night Scene",
+                "This regenerates the original primitive prototype scene and overwrites HomeEarthNight.unity, discarding the Storybook look-development work (house, tree and street prefabs, Earth imagery, grading volume). Continue?",
+                "Overwrite scene",
+                "Cancel")) {
+                return;
+            }
+
             nightGroups.Clear();
             materials.Clear();
 

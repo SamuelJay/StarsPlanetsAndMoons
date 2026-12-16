@@ -73,3 +73,4 @@ Editor must have this project open, with the package resolved, for tools to conn
 
 - [Project plan and roadmap](Docs/ProjectPlan.md)
 - [Architecture notes](Docs/ArchitectureNotes.md)
+- [Art direction and asset sources](Docs/ArtDirection.md)
