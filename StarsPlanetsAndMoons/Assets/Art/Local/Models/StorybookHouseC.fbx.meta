@@ -27,6 +27,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: FarPalette
+    second: {fileID: 2100000, guid: 5dc353d860c15184cb7d8ace285d70f5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Glass
     second: {fileID: 2100000, guid: 93f79a73fbe418a4692eb3cfff83ecae, type: 2}
   - first:

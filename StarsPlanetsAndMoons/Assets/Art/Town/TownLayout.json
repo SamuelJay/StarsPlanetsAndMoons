@@ -1,0 +1,1300 @@
+{
+ "placements": [
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseD",
+   "x": -24.115,
+   "z": -8.3,
+   "yaw": 0.0,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseCAlt",
+   "x": -90.108,
+   "z": -8.3,
+   "yaw": 358.0,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseAAlt",
+   "x": -112.105,
+   "z": -8.3,
+   "yaw": 3.0,
+   "scale": 0.95,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseB",
+   "x": -131.199,
+   "z": -8.416,
+   "yaw": 358.94,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseD",
+   "x": -176.486,
+   "z": -10.991,
+   "yaw": 356.31,
+   "scale": 0.97,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseA",
+   "x": -196.508,
+   "z": -13.076,
+   "yaw": 352.35,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseC",
+   "x": 25.88,
+   "z": -8.3,
+   "yaw": 359.0,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseAAlt",
+   "x": 46.878,
+   "z": -8.3,
+   "yaw": 2.0,
+   "scale": 0.97,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseB",
+   "x": 60.876,
+   "z": -8.3,
+   "yaw": 0.0,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseA",
+   "x": 93.873,
+   "z": -8.3,
+   "yaw": 3.0,
+   "scale": 0.96,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseBAlt",
+   "x": 109.871,
+   "z": -8.3,
+   "yaw": 359.0,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseC",
+   "x": 127.743,
+   "z": -8.203,
+   "yaw": 359.62,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseDAlt",
+   "x": 151.338,
+   "z": -6.793,
+   "yaw": 352.7,
+   "scale": 0.97,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseB",
+   "x": 170.94,
+   "z": -4.461,
+   "yaw": 351.88,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseAAlt",
+   "x": 191.415,
+   "z": -1.047,
+   "yaw": 350.26,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseA",
+   "x": -62.111,
+   "z": -18.7,
+   "yaw": 177.0,
+   "scale": 0.95,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseB",
+   "x": -79.109,
+   "z": -18.7,
+   "yaw": 181.0,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseC",
+   "x": -97.107,
+   "z": -18.7,
+   "yaw": 182.0,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseD",
+   "x": -118.105,
+   "z": -18.7,
+   "yaw": 181.0,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseBAlt",
+   "x": -135.95,
+   "z": -18.933,
+   "yaw": 176.34,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseAAlt",
+   "x": -171.589,
+   "z": -21.0,
+   "yaw": 176.12,
+   "scale": 0.97,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseCAlt",
+   "x": -191.354,
+   "z": -22.954,
+   "yaw": 173.62,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseC",
+   "x": 62.876,
+   "z": -18.7,
+   "yaw": 182.0,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseA",
+   "x": 83.874,
+   "z": -18.7,
+   "yaw": 182.0,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseB",
+   "x": 99.872,
+   "z": -18.7,
+   "yaw": 178.0,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseDAlt",
+   "x": 118.87,
+   "z": -18.7,
+   "yaw": 181.0,
+   "scale": 0.96,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseAAlt",
+   "x": 160.361,
+   "z": -16.311,
+   "yaw": 172.52,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseB",
+   "x": 176.411,
+   "z": -14.165,
+   "yaw": 172.37,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseD",
+   "x": 195.33,
+   "z": -10.885,
+   "yaw": 169.12,
+   "scale": 0.97,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseBAlt",
+   "x": 77.2,
+   "z": 14.494,
+   "yaw": 90.0,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseCAlt",
+   "x": 77.238,
+   "z": 84.403,
+   "yaw": 91.82,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseD",
+   "x": 78.107,
+   "z": 104.071,
+   "yaw": 93.18,
+   "scale": 0.96,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseDAlt",
+   "x": 66.8,
+   "z": 24.491,
+   "yaw": 270.0,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseB",
+   "x": 66.8,
+   "z": 52.485,
+   "yaw": 271.0,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseA",
+   "x": 66.8,
+   "z": 76.479,
+   "yaw": 272.0,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseAAlt",
+   "x": 67.337,
+   "z": 98.755,
+   "yaw": 271.21,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseB",
+   "x": -35.075,
+   "z": 20.363,
+   "yaw": 91.08,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseA",
+   "x": -34.996,
+   "z": 40.262,
+   "yaw": 89.35,
+   "scale": 0.95,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseDAlt",
+   "x": -158.074,
+   "z": 14.459,
+   "yaw": 269.56,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseB",
+   "x": -156.816,
+   "z": 36.904,
+   "yaw": 273.99,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseA",
+   "x": -151.999,
+   "z": 60.415,
+   "yaw": 290.08,
+   "scale": 0.97,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseCAlt",
+   "x": -138.093,
+   "z": 87.254,
+   "yaw": 305.52,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseD",
+   "x": -114.417,
+   "z": 108.413,
+   "yaw": 332.42,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseBAlt",
+   "x": -86.958,
+   "z": 118.851,
+   "yaw": 348.06,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseA",
+   "x": -66.149,
+   "z": 120.941,
+   "yaw": 0.74,
+   "scale": 0.96,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseC",
+   "x": -22.384,
+   "z": 120.997,
+   "yaw": 350.41,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseAAlt",
+   "x": -2.043,
+   "z": 123.25,
+   "yaw": 358.64,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseD",
+   "x": 20.158,
+   "z": 123.952,
+   "yaw": 358.81,
+   "scale": 0.97,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseBAlt",
+   "x": 40.4,
+   "z": 123.391,
+   "yaw": 4.36,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseB",
+   "x": -147.993,
+   "z": 26.117,
+   "yaw": 95.03,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseAAlt",
+   "x": -145.495,
+   "z": 47.285,
+   "yaw": 100.32,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseC",
+   "x": -137.125,
+   "z": 70.275,
+   "yaw": 119.66,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseB",
+   "x": 4.434,
+   "z": 113.871,
+   "yaw": 177.45,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseDAlt",
+   "x": 26.094,
+   "z": 114.222,
+   "yaw": 180.78,
+   "scale": 0.97,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseC",
+   "x": -51.756,
+   "z": -44.488,
+   "yaw": 269.39,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseBAlt",
+   "x": -51.597,
+   "z": -58.52,
+   "yaw": 269.76,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseD",
+   "x": -48.6,
+   "z": -83.337,
+   "yaw": 254.49,
+   "scale": 0.97,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseAAlt",
+   "x": 50.737,
+   "z": -85.314,
+   "yaw": 104.21,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseB",
+   "x": 52.938,
+   "z": -62.422,
+   "yaw": 89.1,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseCAlt",
+   "x": 52.751,
+   "z": -45.424,
+   "yaw": 89.83,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseA",
+   "x": 84.552,
+   "z": 54.771,
+   "yaw": 8.57,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseDAlt",
+   "x": 109.354,
+   "z": 55.738,
+   "yaw": 344.09,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseB",
+   "x": 128.17,
+   "z": 63.72,
+   "yaw": 328.39,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseC",
+   "x": 93.563,
+   "z": 44.257,
+   "yaw": 184.64,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseAAlt",
+   "x": 116.845,
+   "z": 48.058,
+   "yaw": 159.89,
+   "scale": 0.97,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseBAlt",
+   "x": 134.166,
+   "z": 56.285,
+   "yaw": 146.86,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseD",
+   "x": 137.602,
+   "z": -51.469,
+   "yaw": 262.5,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseA",
+   "x": 142.307,
+   "z": -73.67,
+   "yaw": 252.22,
+   "scale": 0.96,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseCAlt",
+   "x": 150.951,
+   "z": -94.78,
+   "yaw": 243.55,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseB",
+   "x": 146.289,
+   "z": -42.149,
+   "yaw": 84.27,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookHouseDAlt",
+   "x": 150.751,
+   "z": -67.141,
+   "yaw": 74.36,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookParade",
+   "x": -60.111,
+   "z": -8.3,
+   "yaw": 0.0,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookInn",
+   "x": 3.28,
+   "z": -121.187,
+   "yaw": 179.7,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Buildings",
+   "prefab": "StorybookChurch",
+   "x": -74.0,
+   "z": 48.0,
+   "yaw": 0.0,
+   "scale": 1.0,
+   "lit": true
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": -34.0,
+   "z": -40.0,
+   "yaw": 8.23,
+   "scale": 1.25,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": -35.0,
+   "z": -70.0,
+   "yaw": 2.56,
+   "scale": 1.15,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": -27.0,
+   "z": -100.0,
+   "yaw": 35.17,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": 35.0,
+   "z": -36.0,
+   "yaw": 95.51,
+   "scale": 1.2,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": 30.0,
+   "z": -86.0,
+   "yaw": 244.64,
+   "scale": 1.05,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": 22.0,
+   "z": -102.0,
+   "yaw": 250.83,
+   "scale": 1.1,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookPoplar",
+   "x": 37.0,
+   "z": -52.0,
+   "yaw": 235.41,
+   "scale": 0.9,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": -16.0,
+   "z": -30.0,
+   "yaw": 337.86,
+   "scale": 0.85,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": 16.0,
+   "z": -28.0,
+   "yaw": 321.4,
+   "scale": 0.85,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": 27.0,
+   "z": -44.0,
+   "yaw": 313.12,
+   "scale": 0.9,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": -37.0,
+   "z": -88.0,
+   "yaw": 281.59,
+   "scale": 1.05,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookPoplar",
+   "x": -37.0,
+   "z": -31.0,
+   "yaw": 115.02,
+   "scale": 0.85,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": 21.0,
+   "z": -52.0,
+   "yaw": 54.85,
+   "scale": 0.8,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookFir",
+   "x": -96.0,
+   "z": 32.0,
+   "yaw": 204.29,
+   "scale": 0.75,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookFir",
+   "x": -96.0,
+   "z": 82.0,
+   "yaw": 143.1,
+   "scale": 0.8,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookFir",
+   "x": -52.0,
+   "z": 80.0,
+   "yaw": 236.68,
+   "scale": 0.7,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookFir",
+   "x": -50.0,
+   "z": 30.0,
+   "yaw": 288.58,
+   "scale": 0.65,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": -88.0,
+   "z": 72.0,
+   "yaw": 16.69,
+   "scale": 1.2,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookPoplar",
+   "x": 26.0,
+   "z": 56.0,
+   "yaw": 265.37,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookPoplar",
+   "x": 26.0,
+   "z": 76.0,
+   "yaw": 246.17,
+   "scale": 0.95,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": -20.0,
+   "z": 92.0,
+   "yaw": 196.61,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": 128.0,
+   "z": 70.0,
+   "yaw": 130.26,
+   "scale": 0.9,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": 152.0,
+   "z": -98.0,
+   "yaw": 97.96,
+   "scale": 1.15,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": 168.0,
+   "z": -70.0,
+   "yaw": 57.7,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookPoplar",
+   "x": 120.0,
+   "z": -24.0,
+   "yaw": 111.1,
+   "scale": 0.95,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": -170.0,
+   "z": 96.0,
+   "yaw": 279.75,
+   "scale": 1.2,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": -182.0,
+   "z": 40.0,
+   "yaw": 183.24,
+   "scale": 1.1,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": -60.0,
+   "z": -118.0,
+   "yaw": 183.56,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": 66.0,
+   "z": -118.0,
+   "yaw": 225.2,
+   "scale": 1.15,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookFir",
+   "x": -208.0,
+   "z": -24.0,
+   "yaw": 30.52,
+   "scale": 0.9,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": 212.0,
+   "z": 22.0,
+   "yaw": 145.72,
+   "scale": 1.2,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": 60.0,
+   "z": 140.0,
+   "yaw": 69.29,
+   "scale": 1.25,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookFir",
+   "x": -60.0,
+   "z": 150.0,
+   "yaw": 298.21,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": -85.409,
+   "z": 17.623,
+   "yaw": 339.5,
+   "scale": 1.037,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": -130.18,
+   "z": 17.589,
+   "yaw": 17.24,
+   "scale": 1.098,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookFir",
+   "x": -204.911,
+   "z": 14.915,
+   "yaw": 331.09,
+   "scale": 1.122,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": 52.154,
+   "z": 10.973,
+   "yaw": 20.32,
+   "scale": 0.847,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": 110.899,
+   "z": 18.775,
+   "yaw": 41.93,
+   "scale": 1.063,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookFir",
+   "x": 121.962,
+   "z": 18.853,
+   "yaw": 101.98,
+   "scale": 1.108,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": 155.02,
+   "z": 21.902,
+   "yaw": 282.63,
+   "scale": 0.817,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookFir",
+   "x": 165.409,
+   "z": 23.702,
+   "yaw": 85.2,
+   "scale": 0.82,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookFir",
+   "x": -103.606,
+   "z": -44.356,
+   "yaw": 233.18,
+   "scale": 1.09,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": -125.909,
+   "z": -47.545,
+   "yaw": 323.29,
+   "scale": 0.891,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": 178.689,
+   "z": -42.468,
+   "yaw": 285.17,
+   "scale": 0.963,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookPoplar",
+   "x": 102.82,
+   "z": 77.988,
+   "yaw": 290.67,
+   "scale": 1.018,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": 41.946,
+   "z": 31.791,
+   "yaw": 29.57,
+   "scale": 0.98,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookPoplar",
+   "x": 42.246,
+   "z": 51.413,
+   "yaw": 322.66,
+   "scale": 0.812,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": -10.577,
+   "z": 21.403,
+   "yaw": 305.07,
+   "scale": 1.03,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": -9.92,
+   "z": 35.947,
+   "yaw": 223.12,
+   "scale": 1.116,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": -180.777,
+   "z": 66.039,
+   "yaw": 205.54,
+   "scale": 0.867,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": -165.192,
+   "z": 99.718,
+   "yaw": 70.88,
+   "scale": 0.853,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookFir",
+   "x": -7.268,
+   "z": 149.516,
+   "yaw": 287.16,
+   "scale": 1.109,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookPoplar",
+   "x": 40.974,
+   "z": 150.668,
+   "yaw": 127.44,
+   "scale": 0.908,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": -115.795,
+   "z": 64.572,
+   "yaw": 280.8,
+   "scale": 1.113,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": -72.228,
+   "z": -50.307,
+   "yaw": 347.36,
+   "scale": 0.809,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": -72.341,
+   "z": -97.501,
+   "yaw": 63.34,
+   "scale": 0.994,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": 75.867,
+   "z": -96.422,
+   "yaw": 100.27,
+   "scale": 0.846,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": 81.892,
+   "z": -60.469,
+   "yaw": 164.07,
+   "scale": 0.807,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookFir",
+   "x": 73.191,
+   "z": -39.762,
+   "yaw": 327.4,
+   "scale": 1.049,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOakBlossom",
+   "x": 114.382,
+   "z": 83.265,
+   "yaw": 291.31,
+   "scale": 0.863,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": 86.191,
+   "z": 22.638,
+   "yaw": 227.49,
+   "scale": 0.898,
+   "lit": false
+  },
+  {
+   "group": "Trees",
+   "prefab": "StorybookOak",
+   "x": 174.538,
+   "z": -52.901,
+   "yaw": 321.21,
+   "scale": 0.985,
+   "lit": false
+  },
+  {
+   "group": "Vehicles",
+   "prefab": "StorybookParkedCarBlue",
+   "x": -66.11,
+   "z": -11.4,
+   "yaw": 90.0,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Vehicles",
+   "prefab": "StorybookParkedCar",
+   "x": -50.112,
+   "z": -15.6,
+   "yaw": 270.0,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Vehicles",
+   "prefab": "StorybookParkedCar",
+   "x": 119.864,
+   "z": -11.4,
+   "yaw": 89.84,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Vehicles",
+   "prefab": "StorybookParkedCarBlue",
+   "x": -37.949,
+   "z": 60.198,
+   "yaw": 180.49,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Vehicles",
+   "prefab": "StorybookParkedCar",
+   "x": -101.03,
+   "z": 111.466,
+   "yaw": 67.48,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Vehicles",
+   "prefab": "StorybookParkedCarBlue",
+   "x": 40.852,
+   "z": -94.897,
+   "yaw": 24.67,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Vehicles",
+   "prefab": "StorybookParkedCar",
+   "x": 101.975,
+   "z": 47.732,
+   "yaw": 262.53,
+   "scale": 1.0,
+   "lit": false
+  },
+  {
+   "group": "Vehicles",
+   "prefab": "StorybookParkedCarBlue",
+   "x": 144.628,
+   "z": -52.427,
+   "yaw": 171.08,
+   "scale": 1.0,
+   "lit": false
+  }
+ ]
+}

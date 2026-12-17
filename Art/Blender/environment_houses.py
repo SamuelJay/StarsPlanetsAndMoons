@@ -9,6 +9,7 @@ from mathutils import Vector
 
 import build_local_models as local
 import kit
+import palette
 
 
 class Parts:
@@ -188,10 +189,21 @@ def path(parts, x, setback, width=1.3):
     parts.main.box("Paving", (width, setback, 0.06), (x, setback / 2, 0.03))
 
 
-def finish(parts_list, output_dir, file_name):
+def finish(parts_list, output_dir, file_name, tint=None):
     objects = []
     for parts in parts_list:
-        objects.append(parts.main.finish())
+        if parts.lod:
+            tinted = parts.main.copy() if tint else None
+            objects.append(parts.main.finish(far=True))
+            if tinted is not None:
+                objects.append(tinted.finish(parts.main.name + "_Alt", far=True, remap=tint))
+        else:
+            middle = parts.main.copy()
+            middle_tinted = parts.main.copy() if tint else None
+            objects.append(parts.main.finish())
+            objects.append(middle.finish(parts.main.name + "_Mid", far=True))
+            if middle_tinted is not None:
+                objects.append(middle_tinted.finish(parts.main.name + "_Mid_Alt", far=True, remap=tint))
         if parts.glow is not None:
             objects.append(parts.glow.finish())
     local.export(objects, output_dir, file_name)
@@ -370,5 +382,5 @@ def build_houses(output_dir, letters=None):
     for letter in letters or HOUSES:
         maker = HOUSES[letter]
         full, far = maker(False), maker(True)
-        built.extend(finish([full, far], output_dir, "StorybookHouse%s.fbx" % letter))
+        built.extend(finish([full, far], output_dir, "StorybookHouse%s.fbx" % letter, palette.TINTS.get("House" + letter)))
     return built

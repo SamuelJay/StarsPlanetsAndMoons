@@ -9,6 +9,7 @@ from mathutils import Vector
 
 import build_local_models as local
 import kit
+import palette
 
 
 def trunk(builder, height, base_radius, top_radius, sides, lean=(0.0, 0.0)):
@@ -144,22 +145,32 @@ def fence_model():
     return builder
 
 
-def export_group(builders, output_dir, file_name):
-    objects = [builder.finish() for builder in builders]
+def export_group(builders, output_dir, file_name, far=False):
+    objects = [builder.finish(far=far) for builder in builders]
     local.export(objects, output_dir, file_name)
+    return objects
+
+
+def export_tree(name, near, far, output_dir):
+    tint = palette.TINTS.get(name)
+    tinted = far.copy() if tint else None
+    objects = [near.finish(), far.finish(far=True)]
+    if tinted is not None:
+        objects.append(tinted.finish(far.name + "_Alt", far=True, remap=tint))
+    local.export(objects, output_dir, "Storybook%s.fbx" % name)
     return objects
 
 
 def build_trees(output_dir):
     built = []
     for name, maker in (("Oak", oak), ("Poplar", poplar), ("Fir", fir)):
-        built.extend(export_group([maker(False), maker(True)], output_dir, "Storybook%s.fbx" % name))
+        built.extend(export_tree(name, maker(False), maker(True), output_dir))
     return built
 
 
 def build_groves(output_dir):
     builders = [grove("GroveBroadleaf", grove_broadleaf, 81), grove("GroveConifer", grove_conifer, 82), grove("GroveHedgerow", grove_hedgerow, 83)]
-    return export_group(builders, output_dir, "StorybookGroves.fbx")
+    return export_group(builders, output_dir, "StorybookGroves.fbx", far=True)
 
 
 def build_shrubs(output_dir):

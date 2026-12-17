@@ -14,7 +14,8 @@ import make_local_textures as base
 import world_layout as world
 
 MACRO_RESOLUTION = 2048
-FIELD_CELL = 430.0
+FIELD_CELL = 260.0
+VILLAGE_LAWN = (175.0, 265.0)
 
 FIELD_COLOURS = numpy.array([
     (0.46, 0.66, 0.27),
@@ -79,11 +80,18 @@ def mask_blobs(x, z, blobs, noise_scale=26.0):
     return mask
 
 
-def macro_map():
-    size = MACRO_RESOLUTION
+def grid(size, metres):
     columns = (numpy.arange(size) + 0.5) / size
-    x = numpy.broadcast_to(((columns - 0.5) * world.MACRO_SIZE)[None, :], (size, size)).astype(numpy.float64)
-    z = numpy.broadcast_to(((0.5 - columns) * world.MACRO_SIZE)[:, None], (size, size)).astype(numpy.float64)
+    x = numpy.broadcast_to(((columns - 0.5) * metres)[None, :], (size, size)).astype(numpy.float64)
+    z = numpy.broadcast_to(((0.5 - columns) * metres)[:, None], (size, size)).astype(numpy.float64)
+    return x, z
+
+
+def macro_map():
+    return macro_colour(*grid(MACRO_RESOLUTION, world.MACRO_SIZE))
+
+
+def macro_colour(x, z):
     r = numpy.hypot(x, z)
     height = world.height(x, z)
 
@@ -95,7 +103,7 @@ def macro_map():
     colour = colour * (1.0 + 0.22 * mottle[..., None])
     colour = blend(colour, HILL, numpy.clip((height - 25.0) / 150.0, 0.0, 0.55) * world.fbm(x / 400.0, z / 400.0, 2, 13))
 
-    village = 1.0 - world.smoothstep(190.0, 430.0, r)
+    village = 1.0 - world.smoothstep(VILLAGE_LAWN[0], VILLAGE_LAWN[1], r)
     lawn = LAWN[None, None, :] * (1.0 + 0.08 * mottle[..., None])
     colour = blend(colour, lawn, village)
 

@@ -8,18 +8,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 513578572398967355, guid: 34dcd37e2fe97ef40afd8c0ba81b0c00, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 51326d3dc0a54454c8d735aad087ded5, type: 2}
-    - target: {fileID: 513578572398967355, guid: 34dcd37e2fe97ef40afd8c0ba81b0c00, type: 3}
-      propertyPath: 'm_Materials.Array.data[2]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 51326d3dc0a54454c8d735aad087ded5, type: 2}
-    - target: {fileID: 513578572398967355, guid: 34dcd37e2fe97ef40afd8c0ba81b0c00, type: 3}
-      propertyPath: 'm_Materials.Array.data[3]'
-      value: 
-      objectReference: {fileID: 2100000, guid: eb4574a3b547f9c419640dd4f93c4152, type: 2}
     - target: {fileID: 4951262510041381403, guid: 34dcd37e2fe97ef40afd8c0ba81b0c00, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -60,6 +48,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6766532848283975354, guid: 34dcd37e2fe97ef40afd8c0ba81b0c00, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7474971955915232716, guid: 34dcd37e2fe97ef40afd8c0ba81b0c00, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7601732256065669414, guid: 34dcd37e2fe97ef40afd8c0ba81b0c00, type: 3}
+      propertyPath: m_LODs.Array.data[1].renderers.Array.data[0].renderer
+      value: 
+      objectReference: {fileID: 2858140996551137417}
     - target: {fileID: 8797121837469888420, guid: 34dcd37e2fe97ef40afd8c0ba81b0c00, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
@@ -81,3 +81,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 34dcd37e2fe97ef40afd8c0ba81b0c00, type: 3}
+--- !u!23 &2858140996551137417 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6968064847776170670, guid: 34dcd37e2fe97ef40afd8c0ba81b0c00, type: 3}
+  m_PrefabInstance: {fileID: 5123304276801395239}
+  m_PrefabAsset: {fileID: 0}

@@ -10,6 +10,8 @@ import bmesh
 import bpy
 from mathutils import Euler, Matrix, Vector, noise
 
+import palette
+
 SMOOTH_ANGLE_DEGREES = 50.0
 
 TILE_METRES = {
@@ -41,9 +43,16 @@ TILE_METRES = {
     "DoorMustard": 1.2,
     "Lane": 4.0,
     "Landscape": 10000.0,
+    "TownGround": 640.0,
+    "Awning": 2.0,
+    "AwningGreen": 2.0,
+    "AwningBlue": 2.0,
+    "Flint": 1.6,
+    "Water": 6.0,
+    "Thatch": 2.0,
 }
 
-PLANAR_MATERIALS = {"Landscape"}
+PLANAR_MATERIALS = {"Landscape", "TownGround"}
 
 PREVIEW_COLOURS = {
     "Plaster": (0.93, 0.82, 0.62),
@@ -90,6 +99,14 @@ PREVIEW_COLOURS = {
     "DoorMustard": (0.80, 0.60, 0.20),
     "Lane": (0.45, 0.42, 0.38),
     "Landscape": (0.40, 0.58, 0.28),
+    "TownGround": (0.42, 0.6, 0.28),
+    "Awning": (0.8, 0.24, 0.2),
+    "AwningGreen": (0.24, 0.5, 0.36),
+    "AwningBlue": (0.26, 0.44, 0.7),
+    "Flint": (0.5, 0.5, 0.48),
+    "Water": (0.3, 0.5, 0.58),
+    "Thatch": (0.74, 0.6, 0.34),
+    "FarPalette": (0.8, 0.8, 0.8),
 }
 
 
@@ -121,6 +138,8 @@ class MeshBuilder:
         self.material_names = []
         self.radial_layer = self.bm.faces.layers.int.new("radial")
         self.radial_centres = [None]
+        self.decal_layer = self.bm.faces.layers.int.new("decal")
+        self.decals = [None]
         self.stack = [Matrix.Identity(4)]
 
     def material_index(self, name):
@@ -248,6 +267,21 @@ class MeshBuilder:
             self.bevel_new(verts, bevel, segments)
         return self.place(before, material, (0, 0, 0), (0, 0, 0))
 
+    def decal(self, material, centre, radius, height=0.0, segments=12):
+        before = set(self.bm.faces)
+        middle = self.bm.verts.new((centre[0], centre[1], height))
+        ring = [self.bm.verts.new((centre[0] + math.cos(index / segments * math.tau) * radius, centre[1] + math.sin(index / segments * math.tau) * radius, height))
+                for index in range(segments)]
+        for index in range(segments):
+            self.bm.faces.new((middle, ring[index], ring[(index + 1) % segments]))
+        created = self.place(before, material, (0, 0, 0), (0, 0, 0))
+        self.decals.append((self.stack[-1] @ Vector((centre[0], centre[1], height)), radius))
+        for face in created:
+            face[self.decal_layer] = len(self.decals) - 1
+            if face.normal.z < 0:
+                face.normal_flip()
+        return created
+
     def surface(self, material, grid, radial_centre=None):
         before = set(self.bm.faces)
         rows = [[self.bm.verts.new(point) for point in row] for row in grid]
@@ -269,11 +303,15 @@ class MeshBuilder:
             self.bevel_new(result["verts"], width, 2)
         return self.place(before, material, (start + end) * 0.5, euler)
 
-    def finish(self, name=None):
+    def finish(self, name=None, far=False, remap=None, keep=()):
         name = name or self.name
+        if remap:
+            self.material_names = [remap.get(material, material) for material in self.material_names]
         self.face_unity_forward()
         self.bm.normal_update()
         self.assign_uvs()
+        if far:
+            self.use_palette(keep)
         normals = self.compute_normals()
         mesh = bpy.data.meshes.new(name)
         self.bm.to_mesh(mesh)
@@ -287,10 +325,37 @@ class MeshBuilder:
         self.bm.free()
         return obj
 
+    def use_palette(self, keep=()):
+        uv_layer = self.bm.loops.layers.uv.active
+        kept = [name for name in self.material_names if name in keep]
+        names = [palette.MATERIAL] + kept
+        for face in self.bm.faces:
+            material = self.material_names[face.material_index]
+            if material in kept:
+                face.material_index = names.index(material)
+                continue
+            swatch = palette.uv(material)
+            for loop in face.loops:
+                loop[uv_layer].uv = swatch
+            face.material_index = 0
+        self.material_names = names
+
+    def copy(self):
+        twin = MeshBuilder(self.name)
+        twin.bm.free()
+        twin.bm = self.bm.copy()
+        twin.radial_layer = twin.bm.faces.layers.int.get("radial")
+        twin.decal_layer = twin.bm.faces.layers.int.get("decal")
+        twin.decals = list(self.decals)
+        twin.material_names = list(self.material_names)
+        twin.radial_centres = list(self.radial_centres)
+        return twin
+
     def face_unity_forward(self):
         turn = Matrix.Rotation(math.pi, 4, "Z")
         bmesh.ops.transform(self.bm, matrix=turn, verts=list(self.bm.verts))
         self.radial_centres = [None if centre is None else turn @ centre for centre in self.radial_centres]
+        self.decals = [None if decal is None else (turn @ decal[0], decal[1]) for decal in self.decals]
 
     def assign_uvs(self):
         uv_layer = self.bm.loops.layers.uv.new("UVMap")
@@ -307,8 +372,13 @@ class MeshBuilder:
                 bitangent = normal.cross(tangent).normalized()
                 if bitangent.z < 0:
                     bitangent = -bitangent
+            decal = self.decals[face[self.decal_layer]]
             for loop in face.loops:
                 point = loop.vert.co
+                if decal is not None:
+                    centre, radius = decal
+                    loop[uv_layer].uv = (0.5 + (point.x - centre.x) / (2 * radius), 0.5 + (point.y - centre.y) / (2 * radius))
+                    continue
                 if material in PLANAR_MATERIALS:
                     loop[uv_layer].uv = (0.5 - point.x / tile, 0.5 - point.y / tile)
                     continue

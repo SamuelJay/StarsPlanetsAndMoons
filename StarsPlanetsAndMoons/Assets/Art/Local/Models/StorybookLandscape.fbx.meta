@@ -9,6 +9,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Landscape
     second: {fileID: 2100000, guid: 0d2d9f643ce15d544a2a09bf3aaac0bd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TownGround
+    second: {fileID: 2100000, guid: df2d7e8a74ab87e43896b1b764e77f59, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

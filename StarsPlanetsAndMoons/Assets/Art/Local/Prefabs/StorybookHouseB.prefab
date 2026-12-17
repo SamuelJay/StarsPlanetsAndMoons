@@ -47,10 +47,14 @@ LODGroup:
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.14
+  - screenRelativeHeight: 0.3
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 5441306349300839394}
+  - screenRelativeHeight: 0.14
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 636182883913040663}
   - screenRelativeHeight: 0.003
     fadeTransitionWidth: 0
     renderers:
@@ -105,9 +109,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6191771804683255772, guid: 621f2dc9a5c6aea43acf5a9f8be868a4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 621f2dc9a5c6aea43acf5a9f8be868a4, type: 3}
       propertyPath: m_Name
       value: Model
+      objectReference: {fileID: 0}
+    - target: {fileID: 5597353408352669767, guid: 621f2dc9a5c6aea43acf5a9f8be868a4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5618206900344448442, guid: 621f2dc9a5c6aea43acf5a9f8be868a4, type: 3}
       propertyPath: m_IsActive
@@ -121,6 +133,11 @@ PrefabInstance:
 --- !u!4 &592112755750823825 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 621f2dc9a5c6aea43acf5a9f8be868a4, type: 3}
+  m_PrefabInstance: {fileID: 1134100165347246202}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &636182883913040663 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 533974390903014253, guid: 621f2dc9a5c6aea43acf5a9f8be868a4, type: 3}
   m_PrefabInstance: {fileID: 1134100165347246202}
   m_PrefabAsset: {fileID: 0}
 --- !u!23 &5382439501240490484 stripped

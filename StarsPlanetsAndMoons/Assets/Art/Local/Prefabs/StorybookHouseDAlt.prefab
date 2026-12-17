@@ -16,18 +16,30 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[3]'
       value: 
       objectReference: {fileID: 2100000, guid: 34721625287d2c342b881e8e70ec799e, type: 2}
+    - target: {fileID: 2188330610406798950, guid: 8852100b0d79e6f4aaabac752d02b68b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2655601488858995169, guid: 8852100b0d79e6f4aaabac752d02b68b, type: 3}
+      propertyPath: m_LODs.Array.data[1].renderers.Array.data[0].renderer
+      value: 
+      objectReference: {fileID: 6197435142354269266}
+    - target: {fileID: 2655601488858995169, guid: 8852100b0d79e6f4aaabac752d02b68b, type: 3}
+      propertyPath: m_LODs.Array.data[2].renderers.Array.data[0].renderer
+      value: 
+      objectReference: {fileID: 5189591591475571370}
     - target: {fileID: 4487176504255384613, guid: 8852100b0d79e6f4aaabac752d02b68b, type: 3}
       propertyPath: m_Name
       value: StorybookHouseDAlt
       objectReference: {fileID: 0}
-    - target: {fileID: 4579608923217123874, guid: 8852100b0d79e6f4aaabac752d02b68b, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 34721625287d2c342b881e8e70ec799e, type: 2}
-    - target: {fileID: 4579608923217123874, guid: 8852100b0d79e6f4aaabac752d02b68b, type: 3}
-      propertyPath: 'm_Materials.Array.data[2]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 46ad893484fa3164f8674a3a0e80e4cb, type: 2}
+    - target: {fileID: 6014982454505610428, guid: 8852100b0d79e6f4aaabac752d02b68b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7248963501940712850, guid: 8852100b0d79e6f4aaabac752d02b68b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8261455938665730403, guid: 8852100b0d79e6f4aaabac752d02b68b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -68,8 +80,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9042935553856667713, guid: 8852100b0d79e6f4aaabac752d02b68b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8852100b0d79e6f4aaabac752d02b68b, type: 3}
+--- !u!23 &5189591591475571370 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8427344153923193060, guid: 8852100b0d79e6f4aaabac752d02b68b, type: 3}
+  m_PrefabInstance: {fileID: 4392930299584963150}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6197435142354269266 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7707740029229176348, guid: 8852100b0d79e6f4aaabac752d02b68b, type: 3}
+  m_PrefabInstance: {fileID: 4392930299584963150}
+  m_PrefabAsset: {fileID: 0}

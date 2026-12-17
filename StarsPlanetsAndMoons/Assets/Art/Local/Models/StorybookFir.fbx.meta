@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: FarPalette
+    second: {fileID: 2100000, guid: 5dc353d860c15184cb7d8ace285d70f5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Leaves
     second: {fileID: 2100000, guid: eb4574a3b547f9c419640dd4f93c4152, type: 2}
   - first:

@@ -312,6 +312,46 @@ def trim(rng):
     return colour, grain * 0.3
 
 
+def awning(rng, stripe=(0.78, 0.2, 0.18), cream=(0.96, 0.92, 0.82), stripes=8):
+    xs = numpy.mgrid[0:SIZE, 0:SIZE][1] / SIZE
+    band = 0.5 + 0.5 * numpy.sin(xs * stripes * 2 * numpy.pi)
+    edge = numpy.clip((band - 0.5) * 12 + 0.5, 0, 1)
+    weave = fbm(6, 40, 3, rng) - 0.5
+    colour = mix(numpy.array(cream), numpy.array(stripe), edge)
+    colour = colour * (1 + 0.08 * weave[..., None] + 0.05 * (fbm(3, 3, 3, rng)[..., None] - 0.5))
+    return colour, 0.4 * weave + 0.3 * edge
+
+
+def flint(rng):
+    first, second, cell = worley(150, rng)
+    cell_random = rng.random(150)[cell]
+    palette = [numpy.array(value) for value in ((0.34, 0.35, 0.37), (0.52, 0.52, 0.5), (0.78, 0.76, 0.7), (0.42, 0.38, 0.34))]
+    colour = mix(palette[0], palette[1], cell_random)
+    colour = mix(colour, palette[2], numpy.clip(cell_random * 3 - 2.1, 0, 1))
+    colour = mix(colour, palette[3], numpy.clip(1 - cell_random * 4, 0, 1) * 0.6)
+    edge = numpy.clip((second - first) * 30, 0, 1)
+    colour = mix(numpy.array((0.82, 0.78, 0.7)), colour, edge)
+    colour = colour * (1 + 0.1 * (value_noise(300, 300, rng)[..., None] - 0.5))
+    return colour, edge * numpy.clip(1.2 - first * 8, 0.3, 1)
+
+
+def water(rng):
+    ripples = fbm(6, 3, 4, rng) - 0.5
+    glints = numpy.clip(value_noise(60, 24, rng) * 2.2 - 1.6, 0, 1)
+    colour = numpy.array((0.27, 0.45, 0.5))[None, None, :] * (1 + 0.18 * ripples[..., None])
+    colour = colour + glints[..., None] * 0.12
+    return colour, 0.5 + ripples
+
+
+def thatch(rng):
+    straw = fbm(90, 5, 3, rng) - 0.5
+    clumps = fbm(8, 3, 3, rng) - 0.5
+    weather = fbm(3, 3, 3, rng)
+    colour = numpy.array((0.74, 0.6, 0.34))[None, None, :] * (1 + 0.28 * straw[..., None] + 0.12 * clumps[..., None])
+    colour = mix(colour, numpy.array((0.5, 0.44, 0.3)), numpy.clip(weather * 1.6 - 0.9, 0, 1) * 0.6)
+    return colour, 0.6 * straw + 0.4 * clumps
+
+
 def build(name, rng):
     if name == "Plaster":
         return plaster(rng), 1.5
@@ -367,12 +407,25 @@ def build(name, rng):
         return leaves(rng, (0.93, 0.62, 0.7), (1.0, 0.8, 0.84), (0.72, 0.38, 0.5)), 0.0
     if name == "Lane":
         return asphalt(rng, (0.46, 0.42, 0.37)), 1.5
+    if name == "Awning":
+        return awning(rng), 0.8
+    if name == "AwningGreen":
+        return awning(rng, stripe=(0.2, 0.46, 0.34)), 0.8
+    if name == "AwningBlue":
+        return awning(rng, stripe=(0.22, 0.4, 0.66)), 0.8
+    if name == "Flint":
+        return flint(rng), 3.0
+    if name == "Water":
+        return water(rng), 0.6
+    if name == "Thatch":
+        return thatch(rng), 2.5
     raise ValueError(name)
 
 
 NAMES = ["Plaster", "Roof", "Stone", "Brick", "Paving", "Kerb", "Asphalt", "Grass", "Leaves", "LeavesLight", "LeavesDark", "Hedge",
          "Bark", "Wood", "WoodDark", "Door", "ShutterGreen", "Soil", "Trim"]
-EXTRA_NAMES = ["PlasterRose", "PlasterBlue", "PlasterSage", "RoofSlate", "DoorBlue", "DoorMustard", "LeavesBlossom", "Lane"]
+EXTRA_NAMES = ["PlasterRose", "PlasterBlue", "PlasterSage", "RoofSlate", "DoorBlue", "DoorMustard", "LeavesBlossom", "Lane", "Awning", "AwningGreen",
+               "AwningBlue", "Flint", "Water", "Thatch"]
 
 
 def main():

@@ -8,9 +8,29 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1362656007569168, guid: bf92c750e3d689342bb31ce80519e1a0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 110135023224532776, guid: bf92c750e3d689342bb31ce80519e1a0, type: 3}
       propertyPath: m_Name
       value: StorybookHouseBAlt
+      objectReference: {fileID: 0}
+    - target: {fileID: 172301550367016403, guid: bf92c750e3d689342bb31ce80519e1a0, type: 3}
+      propertyPath: m_LODs.Array.data[1].renderers.Array.data[0].renderer
+      value: 
+      objectReference: {fileID: 7240621379574339039}
+    - target: {fileID: 172301550367016403, guid: bf92c750e3d689342bb31ce80519e1a0, type: 3}
+      propertyPath: m_LODs.Array.data[2].renderers.Array.data[0].renderer
+      value: 
+      objectReference: {fileID: 1558039929472693751}
+    - target: {fileID: 347093458671862509, guid: bf92c750e3d689342bb31ce80519e1a0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715470799945285726, guid: bf92c750e3d689342bb31ce80519e1a0, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3010803581199650267, guid: bf92c750e3d689342bb31ce80519e1a0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -52,10 +72,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5382439501240490484, guid: bf92c750e3d689342bb31ce80519e1a0, type: 3}
-      propertyPath: 'm_Materials.Array.data[2]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 46ad893484fa3164f8674a3a0e80e4cb, type: 2}
+    - target: {fileID: 4760561351574868029, guid: bf92c750e3d689342bb31ce80519e1a0, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5441306349300839394, guid: bf92c750e3d689342bb31ce80519e1a0, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
@@ -65,3 +85,13 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bf92c750e3d689342bb31ce80519e1a0, type: 3}
+--- !u!23 &1558039929472693751 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2619200903095194666, guid: bf92c750e3d689342bb31ce80519e1a0, type: 3}
+  m_PrefabInstance: {fileID: 3586554530101666269}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7240621379574339039 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6178334644499887106, guid: bf92c750e3d689342bb31ce80519e1a0, type: 3}
+  m_PrefabInstance: {fileID: 3586554530101666269}
+  m_PrefabAsset: {fileID: 0}
