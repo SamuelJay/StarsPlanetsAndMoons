@@ -35,6 +35,8 @@ Material:
     RenderType: Transparent
   disabledShaderPasses:
   - MOTIONVECTORS
+  - DepthOnly
+  - SHADOWCASTER
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -69,6 +71,6 @@ Material:
     - _ZWrite: 0
     m_Colors:
     - _BaseColor: {r: 1.6, g: 1.2, b: 0.55, a: 0.35}
-    - _Color: {r: 1, g: 0.9, b: 0.5, a: 1}
+    - _Color: {r: 1.6, g: 1.2, b: 0.54999995, a: 0.35}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
