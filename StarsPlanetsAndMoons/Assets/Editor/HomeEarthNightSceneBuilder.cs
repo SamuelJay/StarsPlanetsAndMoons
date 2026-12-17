@@ -72,6 +72,7 @@ namespace StarsPlanetsAndMoons.Editor {
             RenderSettings.fogMode = FogMode.ExponentialSquared;
             RenderSettings.fogDensity = 0.0003f;
             StorybookAtmosphereBuilder.ApplyRig();
+            StorybookSunBuilder.ApplySunLook();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };

@@ -8,6 +8,7 @@ namespace StarsPlanetsAndMoons {
         [SerializeField] private Transform homeMarker;
         [SerializeField] private Transform sunRig;
         [SerializeField] private Light sunLight;
+        [SerializeField] private GameObject sunBeams;
 
         [Header("Scale")]
         [SerializeField] private float radius = 100f;
@@ -18,9 +19,17 @@ namespace StarsPlanetsAndMoons {
         [Header("Space lighting")]
         [SerializeField] private Color ambientColor = new Color(0.07f, 0.08f, 0.11f);
 
+        [Header("Illustration")]
+        [SerializeField] private bool showSunBeams;
+
         public float Radius => radius;
         public float SunDistance => sunDistanceInRadii * radius;
         public Vector3 Center => transform.position;
+
+        public bool ShowSunBeams {
+            get => showSunBeams;
+            set => showSunBeams = value;
+        }
 
         private void OnEnable() {
             RenderSettings.fog = false;
@@ -45,6 +54,9 @@ namespace StarsPlanetsAndMoons {
             sunRig.localRotation = Quaternion.LookRotation(simulation.SunDirection);
             sunRig.localPosition = Vector3.zero;
             sunLight.transform.rotation = Quaternion.LookRotation(-simulation.SunDirection);
+            if (sunBeams.activeSelf != showSunBeams) {
+                sunBeams.SetActive(showSunBeams);
+            }
         }
     }
 }
