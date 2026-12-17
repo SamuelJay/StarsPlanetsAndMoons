@@ -1,6 +1,6 @@
 # Project Plan
 
-Status: M0 and M1a are complete (see *Current status*). Everything else described here is planned, not implemented.
+Status: M0, M1a and the M1.5 visual look development are complete (see *Current status*). Everything else described here is planned, not implemented.
 
 ## Vision
 
@@ -159,8 +159,18 @@ Known issues and limitations to carry into M1b:
 - Not tested on a mobile device; performance is untested outside the Editor.
 - Not hand-played with a real mouse and keyboard in a focused Editor; see the README for manual steps.
 
+### M1.5 — Visual look development (done)
+
+M1.5a set the "Storybook Earth" style (Blender-built home, street and props, real Earth imagery with custom URP shaders, a shared grading volume). M1.5b completed the look of the whole journey, without changing the simulation, the camera path or the controls:
+
+- A connected market town around the home: about 70 houses, church, shop parade, inn, village green, allotments, footpaths and lanes running out into the countryside, with LODs and a shared far palette to keep draw calls down.
+- A Storybook sky driven by the simulation (day gradient, sunset glow, stars that turn with the Earth), high-altitude haze, a three-layer cloud deck, and a cloud passage that hides the local/planetary handoff and clears into the upper atmosphere and space. It works the same in day, twilight and night, ascending or descending, and with time running either way.
+- An animated Sun (granulation, sunspots, limb darkening, corona, prominences, occasional flares). The Sun beam lines are now hidden by default and can be turned back on.
+
+Details, workflows and measurements: [ArtDirection.md](ArtDirection.md). This addresses the M1a limitations about the white-out handoff, the missing atmosphere glow, stars and post-processing, and placeholder art. Still open: Android is not built, profiled or tested; editor counts only (see *M1.5b measurements*).
+
 ### Next milestone
 
-M1b (refinement of M1a, before M2): improve the handoff and atmosphere, add a follow-home/orbit camera in space, add touch and controller input, improve the readability of the dark side, and do a first playtest of whether the day/night idea is understood.
+M1b (interaction and device): a follow-home/orbit camera in space so the home stays in view at night, touch and controller input through the existing Input System actions, a first Android build with texture compression and on-device profiling, and a first playtest of whether the day/night idea is understood.
 
 See also: [ArchitectureNotes.md](ArchitectureNotes.md).

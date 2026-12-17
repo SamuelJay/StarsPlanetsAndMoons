@@ -18,7 +18,7 @@ follow later. Scientific relationships stay correct while visual scale is compre
 
 ## Status
 
-M0 (repository foundation) and **M1a (functional prototype)** are done. M1a is a placeholder-art prototype of the Home → Earth → Night → Home journey with a real day/night simulation; M1b will refine it. See [Docs/ProjectPlan.md](Docs/ProjectPlan.md) for what is done, the known limitations and what comes next.
+M0 (repository foundation), **M1a (functional prototype)** and **M1.5 (visual look development)** are done: the Home → Earth → Night → Home journey has a real day/night simulation, a Storybook-style town, a cloud passage into space and an animated Sun. M1b (interaction and device) is next. See [Docs/ProjectPlan.md](Docs/ProjectPlan.md) for what is done, the known limitations and what comes next.
 
 ## Running the prototype
 
@@ -34,11 +34,11 @@ M0 (repository foundation) and **M1a (functional prototype)** are done. M1a is a
 
 To see the main journey: press `D` a couple of times, scroll out to space, watch the red home marker move from the lit side to the dark side, press `Home` and the house is lit by its windows and street lamp. Reverse time to bring the day back.
 
-Rebuilding the scene from code is possible via *Stars, Planets and Moons > Rebuild Home-Earth-Night Scene*, but this overwrites the scene (see `Docs/ArchitectureNotes.md`). EditMode tests are in the Test Runner under `StarsPlanetsAndMoons.Tests.EditMode`.
+The scene is authored in place. The *Stars, Planets and Moons* menu has *Town*, *Atmosphere* and *Sun* entries that regenerate those parts of the open scene from the generated assets (see `Docs/ArtDirection.md`). Do not use *Rebuild Home-Earth-Night Scene*: it overwrites the scene with the old placeholder primitives (see `Docs/ArchitectureNotes.md`). To show the Sun beam lines, tick *Show Sun Beams* on `PlanetRoot`'s `EarthView`. EditMode tests are in the Test Runner under `StarsPlanetsAndMoons.Tests.EditMode`.
 
 ## Requirements
 
-- Unity **6000.6.7f1** (Universal Render Pipeline)
+- Unity **6000.7.0f1** (Universal Render Pipeline)
 - [NotoriousPIG Framework](https://github.com/SamuelJay/NotoriousPIGFramework) **v0.3.0**, installed from Git via `Packages/manifest.json`:
   `https://github.com/SamuelJay/NotoriousPIGFramework.git?path=/Package#v0.3.0`
   The repository is **private**: Unity needs Git credentials with access to it.
