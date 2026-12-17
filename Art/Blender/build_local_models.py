@@ -436,7 +436,7 @@ def build_cloud(output_dir):
     puffs = [(-0.34, 0.02, 0.05, 0.17), (-0.17, 0.05, 0.12, 0.22), (0.02, 0.0, 0.17, 0.26), (0.2, -0.03, 0.12, 0.21), (0.36, 0.0, 0.05, 0.15),
              (-0.05, 0.16, 0.06, 0.17), (0.14, 0.14, 0.07, 0.16), (-0.18, -0.14, 0.05, 0.15), (0.08, -0.15, 0.06, 0.16)]
     for index, (x, y, z, radius) in enumerate(puffs):
-        cloud.sphere("Cloud", (radius, radius * 0.95, radius * 0.8), (x, y, z), bump=0.05, frequency=2.0, seed=index * 1.3, subdivisions=3, radial=centre)
+        cloud.sphere("Cloud", (radius, radius * 0.95, radius * 0.8), (x, y, z), bump=0.05, frequency=2.0, seed=index * 1.3, subdivisions=2, radial=centre)
     objects = [cloud.finish()]
     export(objects, output_dir, "StorybookCloud.fbx")
     return objects

@@ -1,6 +1,6 @@
 """Generates the tileable painterly textures for the Storybook Earth local-environment materials.
 
-Usage: python make_local_textures.py <output_dir>
+Usage: python make_local_textures.py <output_dir> [name ...]
 Writes <Name>_Albedo.jpg for every material and <Name>_Normal.png for the relief materials.
 Every texture is seamless so world-scale UVs can tile it.
 """
@@ -97,8 +97,8 @@ def brush_strokes(rng, cells_x, cells_y, octaves=3):
     return fbm(cells_x, cells_y, octaves, rng)
 
 
-def plaster(rng):
-    base = numpy.array((0.93, 0.82, 0.62))
+def plaster(rng, base=(0.93, 0.82, 0.62)):
+    base = numpy.array(base)
     mottle = fbm(3, 3, 4, rng) - 0.5
     strokes = fbm(10, 4, 3, rng) - 0.5
     speckle = value_noise(256, 256, rng) - 0.5
@@ -109,7 +109,11 @@ def plaster(rng):
     return colour, height
 
 
-def roof(rng):
+ROOF_TERRACOTTA = ((0.62, 0.27, 0.19), (0.74, 0.36, 0.22), (0.55, 0.23, 0.17), (0.8, 0.45, 0.28))
+ROOF_SLATE = ((0.3, 0.34, 0.42), (0.4, 0.45, 0.54), (0.24, 0.27, 0.34), (0.48, 0.54, 0.6))
+
+
+def roof(rng, colours=ROOF_TERRACOTTA):
     columns, rows = 8, 4
     ys, xs = numpy.mgrid[0:SIZE, 0:SIZE] / SIZE
     row_index = numpy.floor(ys * rows).astype(int)
@@ -119,7 +123,7 @@ def roof(rng):
     local_y = (ys * rows) % 1.0
     tile_random = rng.random((rows, columns))
     tint = tile_random[row_index, column_index % columns]
-    palette = [numpy.array(value) for value in ((0.62, 0.27, 0.19), (0.74, 0.36, 0.22), (0.55, 0.23, 0.17), (0.8, 0.45, 0.28))]
+    palette = [numpy.array(value) for value in colours]
     colour = mix(palette[0], palette[1], tint)
     colour = mix(colour, palette[3], numpy.clip((fbm(4, 4, 3, rng) - 0.55) * 3, 0, 1) * 0.5)
     colour = mix(colour, palette[2], numpy.clip((fbm(5, 5, 3, rng) - 0.6) * 3, 0, 0.7))
@@ -197,11 +201,11 @@ def kerb(rng):
     return colour, 0.1 * grain - 0.5 * joint
 
 
-def asphalt(rng):
+def asphalt(rng, base=(0.22, 0.225, 0.26)):
     macro = fbm(2, 2, 4, rng) - 0.5
     grain = value_noise(512, 512, rng) - 0.5
     flecks = (value_noise(300, 300, rng) > 0.9).astype(float)
-    colour = numpy.array((0.22, 0.225, 0.26))[None, None, :] * (1 + 0.28 * macro[..., None] + 0.22 * grain[..., None])
+    colour = numpy.array(base)[None, None, :] * (1 + 0.28 * macro[..., None] + 0.22 * grain[..., None])
     colour += flecks[..., None] * 0.1
     patch = numpy.clip((fbm(3, 3, 3, rng) - 0.62) * 8, 0, 1)
     colour = mix(colour, colour * 1.25, patch)
@@ -347,18 +351,37 @@ def build(name, rng):
         return soil(rng), 0.0
     if name == "Trim":
         return trim(rng), 0.0
+    if name == "PlasterRose":
+        return plaster(rng, (0.93, 0.75, 0.62)), 1.5
+    if name == "PlasterBlue":
+        return plaster(rng, (0.62, 0.74, 0.82)), 1.5
+    if name == "PlasterSage":
+        return plaster(rng, (0.72, 0.79, 0.6)), 1.5
+    if name == "RoofSlate":
+        return roof(rng, ROOF_SLATE), 3.0
+    if name == "DoorBlue":
+        return planks(rng, (0.2, 0.38, 0.6), 4), 2.0
+    if name == "DoorMustard":
+        return planks(rng, (0.82, 0.6, 0.18), 4), 2.0
+    if name == "LeavesBlossom":
+        return leaves(rng, (0.93, 0.62, 0.7), (1.0, 0.8, 0.84), (0.72, 0.38, 0.5)), 0.0
+    if name == "Lane":
+        return asphalt(rng, (0.46, 0.42, 0.37)), 1.5
     raise ValueError(name)
 
 
 NAMES = ["Plaster", "Roof", "Stone", "Brick", "Paving", "Kerb", "Asphalt", "Grass", "Leaves", "LeavesLight", "LeavesDark", "Hedge",
          "Bark", "Wood", "WoodDark", "Door", "ShutterGreen", "Soil", "Trim"]
+EXTRA_NAMES = ["PlasterRose", "PlasterBlue", "PlasterSage", "RoofSlate", "DoorBlue", "DoorMustard", "LeavesBlossom", "Lane"]
 
 
 def main():
     output = Path(sys.argv[1])
     output.mkdir(parents=True, exist_ok=True)
-    for index, name in enumerate(NAMES):
-        rng = numpy.random.default_rng(1000 + index)
+    every = NAMES + EXTRA_NAMES
+    selected = sys.argv[2:] or every
+    for name in selected:
+        rng = numpy.random.default_rng(1000 + every.index(name))
         (colour, height), strength = build(name, rng)
         save_albedo(colour, output / (name + "_Albedo.jpg"))
         if strength > 0:
@@ -366,4 +389,5 @@ def main():
         print(name)
 
 
-main()
+if __name__ == "__main__":
+    main()

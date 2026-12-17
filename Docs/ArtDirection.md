@@ -64,10 +64,29 @@ Do not run `Rebuild Home-Earth-Night Scene`; it now asks for confirmation becaus
 - Day and night at home, day and night in orbit, a partial journey, and a GoToSpace then GoHome round trip were inspected in the real render. Local night objects toggle with simulation time.
 - Screenshots: `Docs/Art/`. `before_space_day_approximate.png` is a play-mode recreation of the old procedural Earth using the old PNG, not a stored original capture.
 
+## Local environment (M1.5b.1)
+
+- Neighbourhood: four house designs (`StorybookHouseA-D`: cross-gable cottage, brick townhouse, turret house, dormer cottage) plus four tint variants. Each prefab has a LOD0 (3.5-5k tris) and a LOD1 (about 200 tris) in one `LODGroup` (0.14 / 0.003) and a separate night-glow child driven by `LocalView.nightObjects`. Neighbours stay simpler than the home cottage. 30 are placed with irregular spacing on both sides of the main road and along the cross lane; the south side keeps the camera path clear.
+- Vegetation: oak, poplar and fir (each with a LOD1), a blossom oak variant, merged-clump groves (broadleaf, conifer, hedgerow) for woods and field edges, shrubs, hedge and fence. Groves, hedges, fences and shrubs use a cull-only `LODGroup`.
+- Landscape: one polar terrain mesh (5 km radius, about 28k tris) shaped by `Art/world_layout.py`, with a 2048 macro map (fields, hedgerows, woods, forests, river, hills tint) and a small tiled detail albedo and normal. Roads, a lane and a humpback bridge follow the same height function. The existing 40 km ground plane is kept as horizon fill, 2 m below the terrain so the two never fight. Fog and haze are unchanged `LocalView` behaviour.
+- Layout is a data table in the scene, not a generator. `world_layout.py` is the single source for terrain heights, the road and lane curves and the wood and river positions, so the macro texture and the mesh cannot drift apart.
+- Regenerate: `blender --background --python Art/Blender/build_environment_models.py -- <Assets/Art/Local/Models> [houseA..houseD trees groves shrubs boundaries terrain roads bridge]`, then `python Art/make_local_textures.py <out> [names]` and `python Art/make_landscape_textures.py`. Force-reimport the FBX in Unity. Materials are `Storybook_*` in `Assets/Art/Local/Materials`; the landscape assets are in `Assets/Art/Landscape`.
+- Clouds: the puff mesh dropped from 2880 to 720 tris (about 259k to 65k across 90 clouds).
+
+### Cost census (edit-time CPU census of frustum-visible renderers after LOD selection, 10:00; not GPU timing)
+
+| View | Draws before | Draws after | Tris before | Tris after |
+|---|---|---|---|---|
+| Home | 240 | 277 | 192k | 197k |
+| Zoom 0.34 | 309 | 447 | 163k | 192k |
+
+The home cottage (about 110k tris) dominates both. The draw rise is the multi-material houses and the vegetation; the SRP Batcher and a shared material set (44 unique) keep state changes low, but this is unmeasured on a device. Android is not verified.
+
 ## Remaining gaps
 
-- Neighbour houses, distant trees and the cloud-and-sky treatment are still primitives; the sky is the default procedural skybox with only the cloud puffs replaced.
-- One house design and one tree type. A second house variant would sell a neighbourhood.
+- The sky is still the default procedural skybox with only the cloud puffs replaced.
+- Terrain rolling is not faded at the 5 km rim; distant fields are texture-only and flat colour at altitude. No farm buildings are placed along the lanes yet.
+- Zoom 0.30-0.40 can show repeated tree blobs; the house LOD1 and tree LOD1 transitions have no fade.
 - Earth imagery is 8K and visibly soft at close range; cloud map is a static real snapshot, not animated. No terrain relief.
 - The home marker is a simple glowing dot; a more distinctive location pin would read better at night.
 - The Sun is still a flat disc with beam lines.

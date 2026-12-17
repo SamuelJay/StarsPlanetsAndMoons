@@ -33,7 +33,17 @@ TILE_METRES = {
     "Hedge": 2.0,
     "Soil": 1.0,
     "Rope": 1.0,
+    "PlasterRose": 2.5,
+    "PlasterBlue": 2.5,
+    "PlasterSage": 2.5,
+    "RoofSlate": 2.0,
+    "DoorBlue": 1.2,
+    "DoorMustard": 1.2,
+    "Lane": 4.0,
+    "Landscape": 10000.0,
 }
+
+PLANAR_MATERIALS = {"Landscape"}
 
 PREVIEW_COLOURS = {
     "Plaster": (0.93, 0.82, 0.62),
@@ -72,6 +82,14 @@ PREVIEW_COLOURS = {
     "TailLight": (0.9, 0.1, 0.08),
     "Rope": (0.7, 0.6, 0.4),
     "Cloud": (0.97, 0.97, 1.0),
+    "PlasterRose": (0.90, 0.68, 0.58),
+    "PlasterBlue": (0.62, 0.74, 0.82),
+    "PlasterSage": (0.70, 0.78, 0.62),
+    "RoofSlate": (0.34, 0.38, 0.45),
+    "DoorBlue": (0.22, 0.40, 0.62),
+    "DoorMustard": (0.80, 0.60, 0.20),
+    "Lane": (0.45, 0.42, 0.38),
+    "Landscape": (0.40, 0.58, 0.28),
 }
 
 
@@ -219,6 +237,25 @@ class MeshBuilder:
         bmesh.ops.recalc_face_normals(self.bm, faces=created)
         return self.place(before, material, (0, 0, 0), (0, 0, 0))
 
+    def solid(self, material, vertices, faces, bevel=0.0, segments=1):
+        before = set(self.bm.faces)
+        verts = [self.bm.verts.new(vertex) for vertex in vertices]
+        for face in faces:
+            self.bm.faces.new([verts[index] for index in face])
+        created = [face for face in self.bm.faces if face not in before]
+        bmesh.ops.recalc_face_normals(self.bm, faces=created)
+        if bevel > 0.001:
+            self.bevel_new(verts, bevel, segments)
+        return self.place(before, material, (0, 0, 0), (0, 0, 0))
+
+    def surface(self, material, grid, radial_centre=None):
+        before = set(self.bm.faces)
+        rows = [[self.bm.verts.new(point) for point in row] for row in grid]
+        for r in range(len(rows) - 1):
+            for c in range(len(rows[r]) - 1):
+                self.bm.faces.new((rows[r][c], rows[r + 1][c], rows[r + 1][c + 1], rows[r][c + 1]))
+        return self.place(before, material, (0, 0, 0), (0, 0, 0), radial_centre=radial_centre)
+
     def beam(self, material, start, end, thickness, depth, bevel=0.0, roll=0.0):
         start = Vector(start)
         end = Vector(end)
@@ -272,6 +309,9 @@ class MeshBuilder:
                     bitangent = -bitangent
             for loop in face.loops:
                 point = loop.vert.co
+                if material in PLANAR_MATERIALS:
+                    loop[uv_layer].uv = (0.5 - point.x / tile, 0.5 - point.y / tile)
+                    continue
                 loop[uv_layer].uv = (point.dot(tangent) / tile, point.dot(bitangent) / tile)
 
     def compute_normals(self):
