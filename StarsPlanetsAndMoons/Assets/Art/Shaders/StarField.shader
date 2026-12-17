@@ -29,6 +29,8 @@ Shader "StarsPlanetsAndMoons/StarField"
                 float _ShellRadius;
             CBUFFER_END
 
+            half4 _StorybookUpperSky;
+
             struct Attributes
             {
                 float4 positionOS : POSITION;
@@ -53,7 +55,7 @@ Shader "StarsPlanetsAndMoons/StarField"
             half4 frag(Varyings input) : SV_Target
             {
                 half3 stars = SAMPLE_TEXTURE2D(_StarMap, sampler_StarMap, input.uv).rgb;
-                return half4(stars * _Brightness, 1);
+                return half4(lerp(stars * _Brightness, _StorybookUpperSky.rgb, _StorybookUpperSky.a), 1);
             }
             ENDHLSL
         }

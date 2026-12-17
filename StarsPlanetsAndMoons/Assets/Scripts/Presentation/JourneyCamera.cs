@@ -7,14 +7,11 @@ namespace StarsPlanetsAndMoons {
         [SerializeField] private GameObject localRoot;
         [SerializeField] private EarthView earthView;
         [SerializeField] private Transform houseFocus;
-        [SerializeField] private CanvasGroup cloudFade;
-        [SerializeField] private UnityEngine.UI.Graphic cloudFadeGraphic;
 
         [Header("Travel")]
         [SerializeField] private float smoothTime = 0.5f;
         [SerializeField] private float maxSpeed = 0.3f;
         [SerializeField, Range(0.2f, 0.8f)] private float handoffZoom = 0.5f;
-        [SerializeField, Range(0.02f, 0.3f)] private float cloudHalfWidth = 0.1f;
 
         [Header("Local rise")]
         [SerializeField] private float eyeHeight = 1.7f;
@@ -30,10 +27,6 @@ namespace StarsPlanetsAndMoons {
         [SerializeField, Range(0f, 0.9f)] private float swingStart = 0.35f;
         [SerializeField] private float aimSunwardInRadii = 1.5f;
 
-        [Header("Cloud cover")]
-        [SerializeField] private Color dayCloudColor = new Color(0.95f, 0.96f, 0.98f);
-        [SerializeField] private Color nightCloudColor = new Color(0.06f, 0.07f, 0.1f);
-
         [Header("Clipping")]
         [SerializeField] private float minimumNear = 0.1f;
         [SerializeField] private float nearFractionOfDistance = 0.05f;
@@ -43,7 +36,9 @@ namespace StarsPlanetsAndMoons {
 
         public float Zoom { get; private set; }
         public float TargetZoom { get; private set; }
+        public float HandoffZoom => handoffZoom;
         public bool InPlanetView => Zoom >= handoffZoom;
+        public float PlanetProgress => Mathf.InverseLerp(handoffZoom, 1f, Zoom);
 
         public void SetTargetZoom(float value) {
             TargetZoom = Mathf.Clamp01(value);
@@ -76,8 +71,6 @@ namespace StarsPlanetsAndMoons {
             } else {
                 PlaceInLocalView();
             }
-
-            ApplyCloudFade();
         }
 
         private void PlaceInLocalView() {
@@ -98,7 +91,7 @@ namespace StarsPlanetsAndMoons {
         }
 
         private void PlaceInPlanetView() {
-            float u = Mathf.InverseLerp(handoffZoom, 1f, Zoom);
+            float u = PlanetProgress;
             float radius = earthView.Radius;
 
             float startAltitude = handoffAltitudeInRadii * radius;
@@ -115,14 +108,6 @@ namespace StarsPlanetsAndMoons {
 
             viewCamera.nearClipPlane = Mathf.Max(minimumNear, altitude * nearFractionOfDistance);
             viewCamera.farClipPlane = spaceDistanceInRadii * radius + earthView.SunDistance + radius;
-        }
-
-        private void ApplyCloudFade() {
-            float distance = Mathf.Clamp01(Mathf.Abs(Zoom - handoffZoom) / cloudHalfWidth);
-            cloudFade.alpha = 1f - Mathf.SmoothStep(0f, 1f, distance);
-
-            float daylight = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-0.1f, 0.25f, simulation.HomeSunElevationSine));
-            cloudFadeGraphic.color = Color.Lerp(nightCloudColor, dayCloudColor, daylight);
         }
     }
 }

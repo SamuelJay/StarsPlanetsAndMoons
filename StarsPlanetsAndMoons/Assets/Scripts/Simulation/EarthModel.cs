@@ -38,9 +38,12 @@ namespace StarsPlanetsAndMoons {
             return Vector3.Dot(HomeDirection(latitude, longitude, hours), SunDirection);
         }
 
+        public static Quaternion LocalToSimulation(float latitude, float longitude, double hours) {
+            return Rotation(hours) * SurfaceFrame(latitude, longitude);
+        }
+
         public static Vector3 SunDirectionLocal(float latitude, float longitude, double hours) {
-            Quaternion localToSim = Rotation(hours) * SurfaceFrame(latitude, longitude);
-            return Quaternion.Inverse(localToSim) * SunDirection;
+            return Quaternion.Inverse(LocalToSimulation(latitude, longitude, hours)) * SunDirection;
         }
 
         public static float LocalSolarHours(float longitude, double hours) {

@@ -22,6 +22,7 @@ namespace StarsPlanetsAndMoons {
         public Vector3 HomeDirection => EarthModel.HomeDirection(latitude, longitude, Hours);
         public float HomeSunElevationSine => EarthModel.SunElevationSine(latitude, longitude, Hours);
         public Vector3 HomeSunDirectionLocal => EarthModel.SunDirectionLocal(latitude, longitude, Hours);
+        public Quaternion HomeLocalToSimulation => EarthModel.LocalToSimulation(latitude, longitude, Hours);
         public float HomeLocalSolarHours => EarthModel.LocalSolarHours(longitude, Hours);
         public bool HomeIsDaytime => HomeSunElevationSine > 0f;
 

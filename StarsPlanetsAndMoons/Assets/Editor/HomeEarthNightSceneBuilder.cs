@@ -71,6 +71,7 @@ namespace StarsPlanetsAndMoons.Editor {
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
             RenderSettings.fogDensity = 0.0003f;
+            StorybookAtmosphereBuilder.ApplyRig();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
@@ -411,8 +412,6 @@ namespace StarsPlanetsAndMoons.Editor {
             js.FindProperty("localRoot").objectReferenceValue = localRoot;
             js.FindProperty("earthView").objectReferenceValue = earthView;
             js.FindProperty("houseFocus").objectReferenceValue = houseFocus;
-            js.FindProperty("cloudFade").objectReferenceValue = fadeGroup;
-            js.FindProperty("cloudFadeGraphic").objectReferenceValue = fadeImage;
             js.ApplyModifiedPropertiesWithoutUndo();
 
             SerializedObject cs = new SerializedObject(controls);

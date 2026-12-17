@@ -107,6 +107,17 @@ namespace StarsPlanetsAndMoons.Tests {
         }
 
         [Test]
+        public void LocalSkyFrameAgreesWithThePlanetaryView() {
+            for (double hours = -20.0; hours < 50.0; hours += 2.3) {
+                Quaternion localToSimulation = EarthModel.LocalToSimulation(Latitude, 13f, hours);
+                Vector3 zenith = localToSimulation * Vector3.up;
+                Vector3 sun = localToSimulation * EarthModel.SunDirectionLocal(Latitude, 13f, hours);
+                Assert.AreEqual(0f, Vector3.Distance(EarthModel.HomeDirection(Latitude, 13f, hours), zenith), Tolerance);
+                Assert.AreEqual(0f, Vector3.Distance(EarthModel.SunDirection, sun), Tolerance);
+            }
+        }
+
+        [Test]
         public void ReversingTimeRestoresTheSameState() {
             double start = 10.0;
             float before = EarthModel.SunElevationSine(Latitude, Longitude, start);
